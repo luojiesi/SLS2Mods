@@ -67,7 +67,8 @@ internal sealed class ModelSnapshot
             || t.Name.Contains("TaskCompletionSource")
             || (t.Namespace != null && (t.Namespace.StartsWith("System.Threading") || t.Namespace.StartsWith("System.Reflection")
                                         || t.Namespace.StartsWith("Godot") || t.Namespace.StartsWith("System.Runtime")
-                                        || t.Namespace.StartsWith("MegaCrit.Sts2.Core.Localization")
+                                        || (t.Namespace.StartsWith("MegaCrit.Sts2.Core.Localization")
+                                            && !t.Namespace.Contains("DynamicVars"))
                                         || t.Namespace.StartsWith("MegaCrit.Sts2.Core.Logging")))
             || t == typeof(ModelId) || t == typeof(ModelDb)
             || t.Name == "PacketWriter" || t.Name == "PacketReader";
